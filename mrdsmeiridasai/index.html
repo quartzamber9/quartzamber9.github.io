@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mrds每日大赛_每日赛事排名与赛题解析_每日创作挑战赛</title>
+<meta name="description" content="mrds每日大赛是每日更新的创作与竞技挑战赛事，提供每日赛题、每日赛事排名、赛题解析与参赛指南，助力创作者在每日创作挑战赛中稳步提升。">
+<meta name="keywords" content="mrds每日大赛,每日赛事排名,每日创作挑战赛,赛题解析,参赛指南">
+<link rel="canonical" href="https://www.mrds-daily.example/">
+<meta property="og:title" content="mrds每日大赛_每日赛事排名与赛题解析_每日创作挑战赛">
+<meta property="og:description" content="mrds每日大赛每日更新赛题与排名，提供赛题解析、评审标准与参赛指南，适合长期参与每日创作挑战赛的创作者。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "mrds每日大赛",
+      "url": "https://www.mrds-daily.example/",
+      "description": "mrds每日大赛官方网站，提供每日赛题、每日赛事排名、赛题解析与参赛指南。",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Organization",
+        "name": "mrds每日大赛组委会",
+        "url": "https://www.mrds-daily.example/"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "mrds每日大赛组委会",
+      "url": "https://www.mrds-daily.example/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://picsum.photos/seed/mrds-logo/320/320"
+      },
+      "sameAs": [
+        "https://www.mrds-daily.example/about"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --brand:#2b4f7d;
+    --brand-light:#3d6fa8;
+    --brand-soft:#e5eef7;
+    --accent:#d97a3a;
+    --accent-soft:#fbeedd;
+    --ink:#1d2837;
+    --ink-2:#4a5a6e;
+    --line:#dbe3ec;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --radius:14px;
+    --shadow:0 6px 22px rgba(29,40,55,.08);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.8;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{color:var(--accent)}
+  h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+  p{margin:0 0 1em}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+    padding:.6rem 1rem;border-radius:0 0 8px 0;z-index:999;
+  }
+  .skip:focus{left:0}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;gap:1rem;min-height:66px}
+  .logo{
+    font-weight:800;font-size:1.12rem;letter-spacing:.5px;color:var(--brand);
+    display:flex;align-items:center;gap:.55rem;white-space:nowrap;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand) 0%,var(--brand-light) 60%,var(--accent) 100%);
+    color:#fff;display:grid;place-items:center;font-size:.82rem;font-weight:800;
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+  nav.main a{
+    display:block;padding:.5rem .72rem;border-radius:9px;color:var(--ink-2);
+    font-size:.95rem;font-weight:600;transition:background .2s,color .2s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-soft);color:var(--brand)}
+  .burger{
+    display:none;margin-left:auto;width:44px;height:44px;border:1px solid var(--line);
+    background:#fff;border-radius:10px;cursor:pointer;align-items:center;justify-content:center;
+  }
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+  .burger span::before,.burger span::after{
+    content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+  }
+  .burger span::before{top:-6px}
+  .burger span::after{top:6px}
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(1100px 460px at 12% -10%,rgba(61,111,168,.28),transparent 60%),
+      radial-gradient(900px 420px at 92% 8%,rgba(217,122,58,.20),transparent 62%),
+      linear-gradient(160deg,#eef4fa 0%,#f7fafd 55%,#fdf6ee 100%);
+    border-bottom:1px solid var(--line);
+    padding:clamp(2.4rem,6vw,4.2rem) 0 clamp(2.2rem,5vw,3.6rem);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+  .eyebrow{
+    display:inline-block;background:var(--brand);color:#fff;font-size:.78rem;font-weight:700;
+    letter-spacing:1.5px;padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .hero h1{font-size:clamp(1.75rem,4.2vw,2.85rem);color:var(--brand);letter-spacing:.5px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero .lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--ink-2);max-width:34em}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.6rem 0 1.5rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.85rem .9rem;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:1.35rem;color:var(--brand);line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--ink-2)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+  .btn{
+    display:inline-block;padding:.72rem 1.35rem;border-radius:10px;font-weight:700;font-size:.95rem;
+    cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+    text-align:center;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(43,79,125,.28)}
+  .btn-primary:hover{background:var(--brand-light);color:#fff;transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+  .btn-ghost:hover{background:var(--brand-soft);color:var(--brand)}
+  .hero-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .hero-card img{aspect-ratio:16/11;object-fit:cover;width:100%}
+  .hero-card .cap{padding:1rem 1.1rem 1.15rem}
+  .hero-card .cap strong{color:var(--brand);display:block;margin-bottom:.25rem}
+  .hero-card .cap p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+  /* section shell */
+  section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+  .sec-head{max-width:52em;margin-bottom:1.6rem}
+  .sec-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);color:var(--brand)}
+  .sec-head h2::after{
+    content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--accent);margin-top:.6rem;
+  }
+  .sec-head p{color:var(--ink-2);margin:0}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(29,40,55,.13);border-color:#c6d5e5}
+
+  /* filter / search */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.3rem;
+  }
+  .search-box{display:flex;flex:1 1 240px;gap:.5rem}
+  .search-box input{
+    flex:1;padding:.68rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+    color:var(--ink);background:#fff;min-width:0;
+  }
+  .search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+    font-size:.86rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .18s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .result-hint{font-size:.86rem;color:var(--ink-2);margin-bottom:.9rem}
+  .empty{
+    display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);
+    background:#fff;color:var(--ink-2);text-align:center;
+  }
+
+  /* grid cards */
+  .grid{display:grid;gap:1.1rem}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .topic{padding:1.15rem;display:flex;flex-direction:column;gap:.5rem}
+  .topic .tag{
+    align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.6px;
+    background:var(--accent-soft);color:#a5541a;border-radius:6px;padding:.16rem .55rem;
+  }
+  .topic h3{font-size:1.05rem;margin:0;color:var(--brand)}
+  .topic p{font-size:.92rem;color:var(--ink-2);margin:0}
+  .topic .meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+  .topic .meta small{color:#7b8a9c;font-size:.8rem}
+  .like{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+    font-size:.84rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .18s;
+  }
+  .like:hover{border-color:var(--accent);color:var(--accent)}
+  .like[data-on="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ranking table */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:600px}
+  caption{caption-side:top;text-align:left;padding:1rem 1.1rem .4rem;color:var(--ink-2);font-size:.9rem}
+  th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);font-size:.94rem}
+  thead th{background:var(--brand-soft);color:var(--brand);font-size:.86rem;letter-spacing:.5px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f5f9fd}
+  .rank-no{
+    display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
+    background:var(--brand);color:#fff;font-weight:800;font-size:.86rem;
+  }
+  .rank-no.top{background:var(--accent)}
+  .fav-btn{
+    border:1px solid var(--line);background:#fff;border-radius:8px;padding:.3rem .7rem;
+    font-size:.82rem;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .18s;
+  }
+  .fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .fav-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.05rem;counter-reset:s}
+  .step{padding:1.15rem;position:relative}
+  .step::before{
+    counter-increment:s;content:"0" counter(s);
+    display:inline-block;font-size:1.5rem;font-weight:800;color:var(--brand-soft);
+    -webkit-text-stroke:1px var(--brand-light);line-height:1;margin-bottom:.5rem;
+  }
+  .step h3{font-size:1rem;color:var(--brand)}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+  /* stats band */
+  .band{
+    background:linear-gradient(135deg,var(--brand) 0%,#22405f 55%,#1b344e 100%);
+    color:#e9f1f9;
+  }
+  .band .sec-head h2,.band .sec-head p{color:#fff}
+  .band .sec-head p{color:#c8d8e8}
+  .band .sec-head h2::after{background:var(--accent)}
+  .band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .band-item{
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--radius);padding:1.1rem;
+  }
+  .band-item b{display:block;font-size:1.7rem;color:#fff;line-height:1.2}
+  .band-item span{font-size:.86rem;color:#c8d8e8}
+
+  /* faq */
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:.7rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:#fff;border:none;cursor:pointer;
+    padding:.95rem 1.1rem;font-size:1rem;font-weight:700;color:var(--brand);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  .faq-q:hover{background:var(--brand-soft)}
+  .faq-q .icon{flex:0 0 auto;width:22px;height:22px;border-radius:6px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:.9rem;transition:transform .2s}
+  .faq-q[aria-expanded="true"] .icon{transform:rotate(45deg);background:var(--brand);color:#fff}
+  .faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.94rem}
+  .faq-a.open{display:block}
+
+  /* notes / copy */
+  .note-card{padding:1.1rem}
+  .note-card h3{font-size:1.02rem;color:var(--brand)}
+  .note-card p{font-size:.92rem;color:var(--ink-2);margin:0}
+  .copy-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+  .toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,120%);
+    background:var(--ink);color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.88rem;
+    box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;transition:transform .28s,opacity .28s;z-index:200;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);font-size:1.05rem;font-weight:800;
+    cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+    z-index:150;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand);color:#fff}
+
+  /* footer */
+  footer.site{background:#1b2b3d;color:#c3d2e2;padding:2.4rem 0 1.4rem;margin-top:0}
+  footer.site h4{color:#fff;font-size:1rem;margin-bottom:.7rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+  footer.site a{color:#c3d2e2}
+  footer.site a:hover{color:#fff}
+  footer.site ul{list-style:none;padding:0;margin:0}
+  footer.site li{margin-bottom:.4rem;font-size:.92rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;font-size:.84rem;color:#93a7bd;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .band-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-card{order:-1}
+  }
+  @media (max-width:768px){
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      display:none;padding:.6rem 1.15rem 1rem;box-shadow:0 12px 24px rgba(29,40,55,.1);
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{padding:.7rem .8rem}
+    .burger{display:flex}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .band-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-stats{grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .stat b{font-size:1.1rem}
+    .sec-head h2::after{width:44px}
+  }
+  @media (max-width:420px){
+    .hero-stats{grid-template-columns:1fr}
+    .search-box{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-row">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true">MR</span>
+      <span>mrds每日大赛</span>
+    </div>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+    </button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于赛事</a></li>
+        <li><a href="#topics">今日赛题</a></li>
+        <li><a href="#ranking">每日排名</a></li>
+        <li><a href="#flow">参赛流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#notes">赛题解析</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">每日更新 · 公开评审</span>
+        <h1 id="heroTitle">mrds每日大赛：让每一天的创作都有<em>可衡量的成长</em></h1>
+        <p class="lead">mrds每日大赛是一项以“日更”为核心节奏的公开创作与竞技赛事。我们每天发布一枚主题赛题，所有参赛者在同一时间窗口内提交作品，由社区评审与专业评委共同打分，并在次日公布每日赛事排名。无论你是记录日常的摄影师、写作者，还是热衷于设计挑战的创作者，mrds每日大赛都会持续提供稳定、透明、可复盘的赛场。</p>
+        <div class="hero-stats">
+          <div class="stat"><b id="statDays">1147</b><span>已连续举办天数</span></div>
+          <div class="stat"><b>3.6万</b><span>累计参赛人次</span></div>
+          <div class="stat"><b>96.4%</b><span>当日评审完成率</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#topics">查看今日赛题</a>
+          <a class="btn btn-ghost" href="#ranking">浏览每日排名</a>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://picsum.photos/seed/mrds-hero/800/560" alt="mrds每日大赛参赛者在工作台前进行当日赛题创作" width="800" height="560" loading="eager">
+        <figcaption class="cap">
+          <strong>今日赛题已开启</strong>
+          <p>主题围绕“日常秩序”，提交窗口开放至当日 23:00，评审结果于次日中午同步至每日赛事排名榜。</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="aboutTitle">mrds每日大赛是什么</h2>
+        <p>不是一次性的比赛，而是一套可以长期坚持的每日创作机制。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card note-card">
+          <h3>一天一题，降低开始的门槛</h3>
+          <p>mrds每日大赛每天只给出一枚赛题，题面控制在百字以内，包含主题、限定条件与可选方向。相比动辄数周的大型赛事，每日赛制把注意力集中在“今天能不能完成一件作品”上。许多参赛者反馈，真正的难点从来不是技法的天花板，而是与拖延的相处；每日结算的机制恰好提供了稳定的外部推力。</p>
+        </article>
+        <article class="card note-card">
+          <h3>双轨评审，兼顾公平与专业</h3>
+          <p>每一份提交都会进入两条评审通道：社区通道按规则点赞与互动，专业通道由当日轮值评委按完成度、主题契合度、表达力三项维度打分，两项合成最终得分。每日赛事排名不设永久席位，昨日的高分不会为今天带来额外权重，因此新参赛者同样拥有进入前列的机会。</p>
+        </article>
+        <article class="card note-card">
+          <h3>公开留痕，便于逐日复盘</h3>
+          <p>所有赛题、评委评分与名次变动都会保留在赛史档案中。你可以按月份回看自己参与过的每一条赛题，也可以对照连续四周的得分曲线，找出创作状态起伏的真实原因。赛题解析栏目会选取当日高分作品，拆解其选题角度、执行路径与时间分配，让每日创作挑战赛从“交作业”升级为“可训练的方法论”。</p>
+        </article>
+        <article class="card note-card">
+          <h3>面向所有成熟的参与者</h3>
+          <p>mrds每日大赛没有报名费，也不限定工具与器材。文字、图像、音频、短视频、设计稿均可作为作品形态，只需符合当日赛题的主题范围与版权要求。我们鼓励新手从“完成”开始，也鼓励资深创作者用连续三十天的稳定输出，换一份比单次高分更有价值的成绩单。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics -->
+  <section id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="topicsTitle">近期赛题与实时筛选</h2>
+        <p>按主题标签或关键词筛选，快速找到与你创作方向匹配的赛题。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="topicSearch" class="skip">搜索赛题</label>
+          <input id="topicSearch" type="search" placeholder="输入关键词，如：城市、光影、节奏" autocomplete="off">
+          <button class="btn btn-primary" id="searchBtn" type="button">筛选</button>
+        </div>
+        <div class="chips" role="group" aria-label="按主题标签筛选">
+          <button class="chip" data-tag="全部" aria-pressed="true" type="button">全部</button>
+          <button class="chip" data-tag="影像" aria-pressed="false" type="button">影像</button>
+          <button class="chip" data-tag="写作" aria-pressed="false" type="button">写作</button>
+          <button class="chip" data-tag="设计" aria-pressed="false" type="button">设计</button>
+          <button class="chip" data-tag="音频" aria-pressed="false" type="button">音频</button>
+        </div>
+      </div>
+      <p class="result-hint" id="resultHint" aria-live="polite">当前显示 6 条赛题，覆盖最近六个比赛日。</p>
+
+      <div class="grid grid-3" id="topicGrid">
+        <article class="card topic" data-tag="影像" data-keywords="日常 秩序 街角 光影 城市">
+          <span class="tag">影像</span>
+          <h3>主题：日常秩序</h3>
+          <p>用一张或一组照片记录被反复使用的公共空间。重点不在奇观，而在你如何发现那些被忽略的排列：排队的脚印、停放的车辆、被晨光切开的窗格。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 412 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>128</span></button>
+          </div>
+        </article>
+
+        <article class="card topic" data-tag="写作" data-keywords="雨 声音 短篇 记忆 街道">
+          <span class="tag">写作</span>
+          <h3>主题：雨落在第几层</h3>
+          <p>写一段不超过八百字的场景，要求出现三种不同质地的声音，且不得直接描写雨量的大小。优秀作品往往从一个具体的物件切入，再让声音自然堆叠。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 286 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>94</span></button>
+          </div>
+        </article>
+
+        <article class="card topic" data-tag="设计" data-keywords="字体 网格 版式 海报 留白">
+          <span class="tag">设计</span>
+          <h3>主题：一张只说一句话的海报</h3>
+          <p>限定单色，允许使用一种加粗字体，其余元素只能依靠网格与留白组织。评审会特别关注信息层级的清晰度，以及在极小尺寸下的可读性。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 233 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>151</span></button>
+          </div>
+        </article>
+
+        <article class="card topic" data-tag="音频" data-keywords="节奏 采样 环境音 一分钟">
+          <span class="tag">音频</span>
+          <h3>主题：一分钟的环境切片</h3>
+          <p>使用不超过三段现场录音拼合成一分钟作品，要求有明确的开始与结束，且不允许加入人声解说。评委更看重剪辑过程中对时间的判断。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 167 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>77</span></button>
+          </div>
+        </article>
+
+        <article class="card topic" data-tag="影像" data-keywords="窗 逆光 静物 室内">
+          <span class="tag">影像</span>
+          <h3>主题：窗户作为光源</h3>
+          <p>只使用自然光完成一次静物或人物拍摄，窗框必须出现在画面中。赛题鼓励用柔光纸或白墙反射来控制明暗过渡，而非后期拉曲线。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 305 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>112</span></button>
+          </div>
+        </article>
+
+        <article class="card topic" data-tag="写作" data-keywords="清单 观察 细节 叙事">
+          <span class="tag">写作</span>
+          <h3>主题：一份没有形容词的清单</h3>
+          <p>用纯名词与动词写出一份当日观察清单，禁止使用形容词与副词。句式越朴素，越能检验观察是否足够具体——这也是每日创作挑战赛中被反复验证的有效训练。</p>
+          <div class="meta">
+            <small>截止 23:00 · 已提交 198 份</small>
+            <button class="like" type="button" data-on="false" aria-pressed="false">♥ 喜欢 <span>89</span></button>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyState">没有匹配的赛题。请尝试更换关键词，或点击“全部”查看完整列表。</p>
+    </div>
+  </section>
+
+  <!-- Ranking -->
+  <section id="ranking" aria-labelledby="rankTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="rankTitle">每日赛事排名榜（12 月 3 日）</h2>
+        <p>得分由社区互动与专业评审加权计算，满分 100，名次每日归零重排。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>mrds每日大赛 · 当日榜单快照，数据随评审进度滚动更新</caption>
+          <thead>
+            <tr>
+              <th scope="col">名次</th>
+              <th scope="col">作品 / 创作者</th>
+              <th scope="col">赛道</th>
+              <th scope="col">综合得分</th>
+              <th scope="col">收藏</th>
+            </tr>
+          </thead>
+          <tbody id="rankBody">
+            <tr data-name="窗前书桌的十二次移动">
+              <td><span class="rank-no top">1</span></td>
+              <td><strong>《窗前书桌的十二次移动》</strong><br><small>创作者：林一舟</small></td>
+              <td>影像</td>
+              <td>96.8</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+            <tr data-name="雨落在第几层">
+              <td><span class="rank-no top">2</span></td>
+              <td><strong>《雨落在第几层》</strong><br><small>创作者：苏见微</small></td>
+              <td>写作</td>
+              <td>95.2</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+            <tr data-name="一句话海报：保持安静">
+              <td><span class="rank-no top">3</span></td>
+              <td><strong>《一句话海报：保持安静》</strong><br><small>创作者：陈南乔</small></td>
+              <td>设计</td>
+              <td>94.7</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+            <tr data-name="地铁二线的六十分钟">
+              <td><span class="rank-no">4</span></td>
+              <td><strong>《地铁二线的六十分钟》</strong><br><small>创作者：周予行</small></td>
+              <td>音频</td>
+              <td>93.1</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+            <tr data-name="窗台上的四个影子">
+              <td><span class="rank-no">5</span></td>
+              <td><strong>《窗台上的四个影子》</strong><br><small>创作者：何停云</small></td>
+              <td>影像</td>
+              <td>91.9</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+            <tr data-name="一份没有形容词的清单">
+              <td><span class="rank-no">6</span></td>
+              <td><strong>《一份没有形容词的清单》</strong><br><small>创作者：许未寒</small></td>
+              <td>写作</td>
+              <td>90.4</td>
+              <td><button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="copy-row">
+        <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        <span style="font-size:.86rem;color:var(--ink-2)">把今日榜单发给队友，一起参与明日赛题。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow -->
+  <section id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="flowTitle">参赛流程：四步完成一次每日提交</h2>
+        <p>流程刻意保持简短，把精力留给创作本身。</p>
+      </div>
+      <div class="steps">
+        <article class="card step">
+          <h3>查看赛题</h3>
+          <p>每天早上 08:00 赛题同步至首页与本页，包含主题、限定条件与推荐方向，同时开放当日提交入口。</p>
+        </article>
+        <article class="card step">
+          <h3>准备与完成</h3>
+          <p>选择你熟悉的媒介完成作品，控制在赛题规定的时长与篇幅内。建议预留十五分钟做一次整体检查。</p>
+        </article>
+        <article class="card step">
+          <h3>提交作品</h3>
+          <p>在当日 23:00 前上传作品与不超过两百字的创作说明。逾期自动顺延至次日评审，不参与当日排名。</p>
+        </article>
+        <article class="card step">
+          <h3>等待结果</h3>
+          <p>次日 12:00 前完成两条通道的合分，每日赛事排名与赛题解析同步更新，可对照复盘单日得失。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section class="band" aria-labelledby="bandTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="bandTitle">数据看 mrds每日大赛</h2>
+        <p>稳定的日更节奏，带来真实可查的参与规模与评审质量。</p>
+      </div>
+      <div class="band-grid">
+        <div class="band-item"><b>08:00</b><span>每日赛题发布时间</span></div>
+        <div class="band-item"><b>12:00</b><span>前一日结果与解析同步</span></div>
+        <div class="band-item"><b>62 位</b><span>轮值专业评委</span></div>
+        <div class="band-item"><b>4.7 万</b><span>累计公开评审记录</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="notesTitle">赛题解析与创作建议</h2>
+        <p>从当日高分作品中提炼的可复用方法，帮助你把每日提交变成真正的能力积累。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card note-card">
+          <h3>先定限制，再找自由</h3>
+          <p>观察近三十天的每日赛事排名可以发现，高分作品普遍在开题前十分钟内主动给自己加了一条更严的限制：固定机位、固定字数、固定色调。限制越具体，执行时的犹豫越少。mrds每日大赛的赛题只提供必要条件，真正的约束应当由创作者自己补上，这一步往往决定了作品是否具备完整气质。</p>
+        </article>
+        <article class="card note-card">
+          <h3>把“完成”当作第一道评审</h3>
+          <p>每日创作挑战赛最容易被低估的问题不是质量不足，而是没有提交。当日未进入榜单的作品中，有相当比例其实已经具备中上水平，只是作者在最后阶段反复修改而错过窗口。建议把提交前检查压缩为三项：主题是否回应、信息是否清楚、是否存在明显失误，其余问题留给下一次迭代。</p>
+        </article>
+        <article class="card note-card">
+          <h3>用一周为单位看曲线</h3>
+          <p>单日得分的偶然性很大，但连续七天的均值能较真实地反映状态。把每天的分数、耗时与主题标签记录在同一张表里，两周后通常就能看出自己在哪类赛题上稳定偏强、在哪类上反复失分。这是mrds每日大赛最被需要的功能——它提供的不只是名次，而是一份持续更新的自我评估样本。</p>
+        </article>
+        <article class="card note-card">
+          <h3>回看评委意见的正确方式</h3>
+          <p>赛题解析栏目的每条点评都会标注所属维度。建议优先处理“主题契合度”和“表达力”两项，它们对总分影响最直接；完成度问题通常只需在流程上补一环。切忌把同一份作品的修改建议套用到所有题材上，每日赛制的意义正在于用不同的题目反复检验同一种能力。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faqTitle">常见问题</h2>
+        <p>关于赛制、评审与账号的常见疑问，点开即可查看答案。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq1">
+          mrds每日大赛需要报名费或资格审核吗？
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq1" role="region">
+          不需要。注册账号后即可直接参与当日赛题，没有报名费、没有赛道名额限制，也不要求提交作品集。新账号在完成首次提交后即可查看完整的每日赛事排名与评分明细。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq2">
+          每人每天可以提交几份作品？
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq2" role="region">
+          每个账号每天仅限提交一份有效作品，重复提交将以最后一次成功上传的文件为准。这样设计的目的是鼓励在提交前完成判断，而不是用数量替换质量。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq3">
+          错过提交时间会怎样？
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq3" role="region">
+          当日 23:00 之后的提交会自动进入次日评审通道，仍然可以获得评分与点评，但不会出现在当日的每日赛事排名中。历史记录中会以“延期提交”标注，便于你回顾自己的时间安排。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq4">
+          评审分数会不会受到账号资历影响？
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq4" role="region">
+          不会。评分只看作品本身的三项维度：完成度、主题契合度、表达力。评委在打分界面无法看到作者的历史成绩与累计名次，社区互动通道同样不设权重加成。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq5">
+          可以用往期作品重复参赛吗？
+          <span class="icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" id="faq5" role="region">
+          不可以。mrds每日大赛每日只接受与当日赛题对应的新作，系统会比对历史档案中的文件指纹，重复内容将被标记并移出当日榜单。同时请确保素材版权清晰，引用他人作品需在创作说明中注明。
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>mrds每日大赛</h4>
+        <p style="font-size:.92rem">一项以日更节奏运行的公开创作赛事，每天一枚赛题，每天一次排名，每天一次复盘。我们相信稳定的输出比偶发的高分更接近能力的本质。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#about">关于赛事</a></li>
+          <li><a href="#topics">今日赛题</a></li>
+          <li><a href="#ranking">每日排名</a></li>
+          <li><a href="#flow">参赛流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#notes">赛题解析</a></li>
+          <li><a href="#main">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 mrds每日大赛组委会 · 每日创作挑战赛</span>
+      <span>页面更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 赛题筛选 */
+  var input = document.getElementById('topicSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#topicGrid .topic'));
+  var hint = document.getElementById('resultHint');
+  var empty = document.getElementById('emptyState');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var kw = input.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var keys = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var okTag = (activeTag === '全部') || (tag === activeTag);
+      var okKw = (kw === '') || (keys.indexOf(kw) !== -1);
+      var ok = okTag && okKw;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    hint.textContent = '当前显示 ' + shown + ' 条赛题' + (activeTag === '全部' ? '' : '（标签：' + activeTag + '）') + (kw ? '，关键词“' + input.value.trim() + '”' : '') + '。';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  input.addEventListener('input', applyFilter);
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选赛题');
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('data-on') === 'true';
+      var num = btn.querySelector('span');
+      var val = parseInt(num.textContent,10);
+      if(on){
+        num.textContent = val - 1;
+        btn.setAttribute('data-on','false');
+        btn.setAttribute('aria-pressed','false');
+      }else{
+        num.textContent = val + 1;
+        btn.setAttribute('data-on','true');
+        btn.setAttribute('aria-pressed','true');
+        showToast('已添加到喜欢列表');
+      }
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if(on){
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = '☆ 收藏';
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏该作品');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏');
+      });
+    }else{
+      showToast('链接已可复制：' + url);
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
